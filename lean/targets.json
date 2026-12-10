@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082837-CE31-idnani-2026-cycle-patrol-speed",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 3$, determine the infimum of the expected cover time over the admissible deterministic schedules on $C_n$ and decide whether any schedule attains it.\n\nShow that $n-1<\\mathbb{E}_p[T_{\\mathrm{cover}}]<\\infty$ for every admissible schedule $p$ and that\n$$\n\\inf_{p\\in\\mathcal{P}} \\mathbb{E}_p[T_{\\mathrm{cover}}]=n-1,\n$$\nwhere $\\mathcal{P}$ is the class of admissible schedules defined below.",
+          "title": "Idnani’s expected cover time infimum for cycle patrols",
+          "value": "A walk needs at least $n-1$ steps to visit the $n$ vertices of the cycle. The question asks how closely a random patrol can approach that traversal time under Idnani’s admissibility condition."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，求环图 $C_n$ 上所有可行确定性调度的期望覆盖时间的下确界，并判断是否存在调度达到该值。\n\n证明每个可行调度 $p$ 都满足 $n-1<\\mathbb{E}_p[T_{\\mathrm{cover}}]<\\infty$，并且\n$$\n\\inf_{p\\in\\mathcal{P}} \\mathbb{E}_p[T_{\\mathrm{cover}}]=n-1,\n$$\n其中 $\\mathcal{P}$ 是下文定义的可行调度集合。",
+          "title": "Idnani 的环图巡逻期望覆盖时间下确界",
+          "value": "游走至少需要 $n-1$ 步才能访问环图的 $n$ 个顶点。本题考察在 Idnani 的可行性条件下，随机巡逻的期望覆盖时间可以多接近这一步数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kiyan Idnani"
+        ],
+        "locator": "arXiv:2610.15115v1, §6.2, fifth bullet, “Optimal patrol schedule design,” p. 20, expected-cover-time objective.",
+        "path": "README.md",
+        "prior_credit": "Kiyan Idnani posed the expected-cover-time optimization in §6.2. The cited TrureTuring theorem proves finiteness for every admissible schedule, the sharp infimum n − 1 and nonattainment for every cycle size n ≥ 3.",
+        "revision": "9593815ba531b20c1097daca861fb3a3d2a57487",
+        "sha256": "2e77342b4e349be0c5625fc32e1dad0dadc131fcd382fd2b7f1d34e9e7fe8bbd"
+      },
+      "state": "preparing",
+      "target_digest": "465afd4e8ee6c922115cf330bcba339a8fef11242380a09795dcef7827bf6fe2"
+    }
+  }
 }
