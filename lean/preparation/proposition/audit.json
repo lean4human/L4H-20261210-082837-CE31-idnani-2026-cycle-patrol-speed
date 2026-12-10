@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least allowed cycle N = 3 corresponds to Lean n = 0. No cycle of size zero, one or two enters the quantified domain.",
+      "clause": "cycle-domain",
+      "conclusion": "The universal parameter applies to the finite-expectation and strict-bound assertion and to the separate sharp-infimum assertion.",
+      "definitions": "The graph has vertices ZMod (n + 3), representing the integer residue classes and exactly the cyclic labels of §2.1.",
+      "dependencies": "The position recursion has type ℕ → ZMod (n + 3). Its modular ±1 transitions implement the ring neighbors.",
+      "hypotheses": "The only size restriction is N ≥ 3, explicitly excluding the paper’s degenerate cycles of sizes one and two.",
+      "nonvacuity": "The domain includes n = 0 and every larger natural. The constant schedule 1/2 satisfies admissibility for each of these sizes.",
+      "quantifiers": "The paper and manuscript quantify over every integer cycle size N ≥ 3. The Lean natural parameter n represents N = n + 3, a bijective reindexing.",
+      "scope_and_credit": "Idnani §2.1, p. 3, text lines 128–131, excludes sizes one and two. §6.2 supplies the expected-cover-time objective.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero visits zero with no increment. At the smallest size three, the plus and minus neighbors remain distinct.",
+      "clause": "walk",
+      "conclusion": "The resulting path is a nearest-neighbor walk with initial vertex zero, using addition and subtraction modulo the cycle size.",
+      "definitions": "The recursion initializes at zero and adds one when the chronological step coordinate is true, subtracting one when false.",
+      "dependencies": "The position definition feeds cyclePatrolCovers. The distribution of Boolean steps is imposed separately by cyclePatrolLaw.",
+      "hypotheses": "Cycle size is at least three by the parameter shift. The direction of each move is furnished by the step coordinate.",
+      "nonvacuity": "There are Boolean step functions, including the constant functions, so the path definition is populated for each size.",
+      "quantifiers": "For every natural time and Boolean step sequence, the recursion defines a single vertex in the same residue-class ring.",
+      "scope_and_credit": "The starting vertex and modular neighbors follow Idnani §2.1, p. 3, text lines 129–149. This is the source model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time starts at zero as in §2.1. Constant endpoint functions are in the ambient type and fail the positive-margin predicate.",
+      "clause": "deterministic-schedule",
+      "conclusion": "Every deterministic time-varying schedule of the paper is expressible by this function type, including all constant schedules.",
+      "definitions": "The type unitInterval enforces real probabilities in the closed interval from zero to one at every time.",
+      "dependencies": "The function type supplies the Bernoulli parameter to each factor in the product measure and to the margin predicate.",
+      "hypotheses": "The closed interval is the ambient type. Positive distance from both endpoints is separately required through admissibility.",
+      "nonvacuity": "The function taking the value one half at every natural number is admissible, so the schedule class is nonempty.",
+      "quantifiers": "Each schedule assigns a single probability to every nonnegative integer time, with no dependence on the sampled path.",
+      "scope_and_credit": "Idnani §2.1, p. 4, text lines 160–170, gives the deterministic, known-in-advance schedule and the margin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial step uses coordinate zero. The paper’s §4.3 product formula indexes steps from one, which is a labeling convention alongside the explicit zero-based schedule of §2.1.",
+      "clause": "independent-increments",
+      "conclusion": "The independent increments generate precisely the chronological ±1 walk through the position recursion, with the stipulated probabilities.",
+      "definitions": "The path law is the infinite product of Bernoulli measures on Boolean steps. True has probability p(t) and false has complementary probability.",
+      "dependencies": "The explicit Measure.infinitePi construction realizes independence. The position recursion maps Boolean choices to modular increments.",
+      "hypotheses": "The schedule fixes coordinate probabilities in advance. Its admissibility later constrains these values, without changing the product law.",
+      "nonvacuity": "Each unit-interval probability gives a Bernoulli probability law. In particular the constant one-half schedule gives the usual unbiased product law.",
+      "quantifiers": "For any deterministic schedule, every natural-time coordinate has its prescribed Bernoulli distribution under the product law.",
+      "scope_and_credit": "Idnani §2.1, p. 4, and Corollary 4.5, p. 14, text lines 722–743, specify the deterministic probabilities and product of step-history probabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition permits a constant schedule at one half with margin one half. The deterministic probabilities zero and one do not satisfy it.",
+      "clause": "admissibility",
+      "conclusion": "Admissibility is exactly the schedule-specific uniform-bound condition in the manuscript, used in both parts of wishpool_target_prop.",
+      "definitions": "Coercion from unitInterval to real recovers the coordinates. The two inequalities express a uniform positive distance from both endpoints.",
+      "dependencies": "The same admissibility predicate governs the universal schedule assertion and the set of expected values in the infimum.",
+      "hypotheses": "The strict condition c > 0 is required together with inclusive bounds c ≤ p(t) and p(t) ≤ 1 − c at every time.",
+      "nonvacuity": "Any constant probability strictly inside the unit interval is admissible with its own positive margin. This also witnesses nonemptiness.",
+      "quantifiers": "The existential real margin is chosen after the schedule is given and before the universal quantifier over time. This agrees with the paper.",
+      "scope_and_credit": "Idnani §2.1, p. 4, text lines 163–170, and Corollary 4.5, text line 723, state precisely this uniform-bound hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero covers only the initial vertex and cannot cover a cycle of size at least three. The relation j ≤ t includes visits at time t.",
+      "clause": "coverage-event",
+      "conclusion": "The event is precisely the predicate whose first true natural time defines the extended cover time.",
+      "definitions": "The covered event is expressed using all modular vertices and the position recursion, counting visits from time zero through t inclusive.",
+      "dependencies": "The event uses the position recursion and supplies the predicate for the following extended-infimum definition of first coverage.",
+      "hypotheses": "The event depends only on a path and time. No extra assumption on step probabilities is needed to define full coverage.",
+      "nonvacuity": "A path taking clockwise steps at every time witnesses coverage by size minus one, so full coverage is possible.",
+      "quantifiers": "For every vertex there must exist a natural visit time j at most the current time t, exactly the full-coverage condition.",
+      "scope_and_credit": "Idnani §2.2, p. 4, text lines 174–178, defines cover time as the first instant at which every vertex has been visited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A path never satisfying the coverage predicate has all terms top. A finitely covering path has a minimum covering natural time.",
+      "clause": "first-cover-time",
+      "conclusion": "The formula realizes the manuscript’s first full-coverage time with infinity assigned exactly when finite coverage never occurs.",
+      "definitions": "Each covering time is cast to extended nonnegative reals, and every noncovering time contributes top. Their infimum is the first cover time.",
+      "dependencies": "The infimum definition uses cyclePatrolCovers and is the integrand of cyclePatrolExpected. The paper establishes almost-sure coverage for admissible schedules.",
+      "hypotheses": "The extended value top also defines the random variable on paths without finite cover, independently of their probabilities.",
+      "nonvacuity": "Clockwise-only paths show finite cover times exist. Paths repeatedly reversing can remain noncovering, so the top convention is meaningful.",
+      "quantifiers": "The infimum ranges over all natural times. If the coverage predicate ever holds, its first such natural time is the least finite term.",
+      "scope_and_credit": "Idnani §2.2, p. 4, defines the minimum covering time. Corollary 4.5 Step 2 gives almost-sure finiteness; the extended convention makes it total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing top in the codomain preserves the possibility of infinite expectation before the finiteness conclusion is imposed.",
+      "clause": "expectation",
+      "conclusion": "This is the expected cover time E_p[T_cover] of the manuscript and the paper’s expected-cover-time optimization.",
+      "definitions": "A nonnegative integral of the extended nonnegative cover-time variable gives its expected value in ℝ≥0∞.",
+      "dependencies": "The integrand is cyclePatrolCoverTime and the measure is cyclePatrolLaw. The fixed upstream theorem uses the identical expectation definition.",
+      "hypotheses": "There is no hidden integrability hypothesis in the definition. Admissibility is used in the theorem to assert that the integral is finite.",
+      "nonvacuity": "The constant one-half schedule belongs to the admissible set, and the paper’s Corollary 4.5 Step 2 gives finite expectation for admissible schedules.",
+      "quantifiers": "For every cycle size and schedule the integral ranges over the entire infinite Boolean path space with its schedule-specific probability measure.",
+      "scope_and_credit": "Idnani §6.2, p. 20, poses this objective. Corollary 4.5 Step 2, p. 15, explicitly states finite expectation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangle N=3 has candidate infimum 2. Equality is expressly ruled out for every admissible schedule, including at the smallest size.",
+      "clause": "finite-and-strict",
+      "conclusion": "The conjunction is the manuscript’s chained inequality, with finite expectation and a strict lower bound. Together with the sharp infimum it excludes attainment.",
+      "definitions": "The bound n+2 in Lean is N−1 for the manuscript’s N=n+3. Top denotes positive infinity in the extended nonnegative reals.",
+      "dependencies": "The fixed upstream result at lines 396–401 has the identical universal conjunction after unfolding matching definitions. The proof claim will undergo CI.",
+      "hypotheses": "The implication assumes exactly cyclePatrolAdmissible p, with no common margin imposed across different schedules.",
+      "nonvacuity": "Admissibility has a concrete witness given by the unbiased constant schedule. Therefore the universal assertion is mathematically substantive.",
+      "quantifiers": "For every natural size parameter and every schedule satisfying its own positive margin, both strict inequalities must hold simultaneously.",
+      "scope_and_credit": "Finiteness is stated in the paper’s Corollary 4.5 Step 2, p. 15. The strict-bound answer to §6.2 is attributed to the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N=3 the formula gives infimum 2. All attained values are finite and strictly larger by the preceding conjunction.",
+      "clause": "sharp-infimum",
+      "conclusion": "The greatest lower bound equals N−1. Combined with the strict inequality for every admissible schedule, this gives the precise value and nonattainment.",
+      "definitions": "The set comprehension is exactly the image of admissible schedules under the expected-cover-time function. IsGLB states lower bound and greatestness.",
+      "dependencies": "The set uses cyclePatrolAdmissible and cyclePatrolExpected. The fixed upstream result lines 399–401 states the identical IsGLB conclusion.",
+      "hypotheses": "The infimum ranges over the original paper’s unrestricted deterministic schedules subject only to a schedule-dependent positive uniform margin.",
+      "nonvacuity": "The constant one-half schedule makes the expected-value set nonempty. The greatest-lower-bound assertion imposes sharpness for this actual set.",
+      "quantifiers": "For every natural size parameter, take the greatest lower bound of all values from schedules that satisfy their own admissibility predicate.",
+      "scope_and_credit": "The original optimization appears in Idnani §6.2 fifth bullet p. 20, text lines 1019–1022. The infimum value and nonattainment are the cited TrureTuring answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e9500534aed54147ca37ecb961eddc9e10c59eb488f1daed0531744d3f6ac5d",
+  "repository": "lean4human/L4H-20261210-082837-CE31-idnani-2026-cycle-patrol-speed",
+  "reviewer_operation": "site-review-lI-N03gfy7tqImdRh1xkj-H0EdBCI0HJDWp9mgscrM0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent reading traced arXiv:2610.15115v1 §2.1 (cycle size, starting vertex, deterministic time schedule and positive uniform margin), §2.2 (first full-coverage time), §4.3 Corollary 4.5 (individual step-history product probabilities and finite expectation), and §6.2 fifth bullet (expected-cover-time optimization). Every frozen manuscript condition and both mathematical conclusions are anchored to exact substrings of README.md and Target.lean. The actual accepted bilingual fields express the same hypotheses, strict inequalities and sharp infimum, with all formulas matching the supplied KaTeX records. The target encodes N≥3 by n+3, and uses a schedule-specific existential margin before the universal time quantifier. The strict inequality rules out an optimizer and IsGLB fixes the infimum. The adjacent last-vertex fairness objective and other independent questions have separate recorded coordinates. The fixed upstream theorem supplies precisely the full answer; the manuscript credits the paper for the question and TrureTuring for the later proof.",
+  "source_digest": "2e77342b4e349be0c5625fc32e1dad0dadc131fcd382fd2b7f1d34e9e7fe8bbd",
+  "target_id": "proposition"
+}
