@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, determine the infimum of the expected cover time over the admissible deterministic schedules on $C_n$ and decide whether any schedule attains it.",
+      "id": "cycle-domain",
+      "lean_fragment": "∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Label the vertices of $C_n$ by $\\mathbb{Z}/n\\mathbb{Z}$, with $+1$ clockwise. Start at $X_0=0$.",
+      "id": "walk",
+      "lean_fragment": "private def cyclePatrolPosition (n : ℕ) (steps : ℕ → Bool) : ℕ → ZMod (n + 3)\n  | 0 => 0\n  | t + 1 => if steps t then cyclePatrolPosition n steps t + 1 else cyclePatrolPosition n steps t - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deterministic schedule is a sequence $p=(p(t))_{t\\ge 0}$ with $p(t)\\in[0,1]$.",
+      "id": "deterministic-schedule",
+      "lean_fragment": "private abbrev CyclePatrolSchedule := ℕ → unitInterval",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each integer time $t\\ge 0$ the walk moves from $X_t$ to $X_t+1$ with probability $p(t)$ and to $X_t-1$ with probability $1-p(t)$. The increments are independent.",
+      "id": "independent-increments",
+      "lean_fragment": "private noncomputable def cyclePatrolLaw (p : CyclePatrolSchedule) : Measure CyclePatrolPath :=\n  Measure.infinitePi (fun t => bernoulliMeasure true false (p t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A schedule is admissible when there exists a real $c>0$ such that $c\\le p(t)\\le 1-c$ for every $t\\ge 0$. The margin $c$ may depend on the schedule.",
+      "id": "admissibility",
+      "lean_fragment": "private def cyclePatrolAdmissible (p : CyclePatrolSchedule) : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∀ t, c ≤ (p t : ℝ) ∧ (p t : ℝ) ≤ 1 - c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cover time $T_{\\mathrm{cover}}$ is the first time at which $X_0,\\ldots,X_t$ have visited every vertex, with value $+\\infty$ if this never occurs.",
+      "id": "coverage-event",
+      "lean_fragment": "private def cyclePatrolCovers (n : ℕ) (steps : ℕ → Bool) (t : ℕ) : Prop :=\n  ∀ v, ∃ j ≤ t, cyclePatrolPosition n steps j = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cover time $T_{\\mathrm{cover}}$ is the first time at which $X_0,\\ldots,X_t$ have visited every vertex, with value $+\\infty$ if this never occurs.",
+      "id": "first-cover-time",
+      "lean_fragment": "private noncomputable def cyclePatrolCoverTime (n : ℕ) (ω : CyclePatrolPath) : ℝ≥0∞ :=\n  letI := Classical.dec\n  ⨅ t : ℕ, if cyclePatrolCovers n ω t then (t : ℝ≥0∞) else ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The expectation is taken under the product law of the increments.",
+      "id": "expectation",
+      "lean_fragment": "private noncomputable def cyclePatrolExpected (n : ℕ) (p : CyclePatrolSchedule) : ℝ≥0∞ :=\n  ∫⁻ ω, cyclePatrolCoverTime n ω ∂cyclePatrolLaw p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $n-1<\\mathbb{E}_p[T_{\\mathrm{cover}}]<\\infty$ for every admissible schedule $p$ and that",
+      "id": "finite-and-strict",
+      "lean_fragment": "(∀ p : CyclePatrolSchedule, cyclePatrolAdmissible p →\n      cyclePatrolExpected n p < ⊤ ∧ (↑(n + 2) : ℝ≥0∞) < cyclePatrolExpected n p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\inf_{p\\in\\mathcal{P}} \\mathbb{E}_p[T_{\\mathrm{cover}}]=n-1,\n$$\nwhere $\\mathcal{P}$ is the class of admissible schedules defined below.",
+      "id": "sharp-infimum",
+      "lean_fragment": "IsGLB {e : ℝ≥0∞ | ∃ p : CyclePatrolSchedule, cyclePatrolAdmissible p ∧ cyclePatrolExpected n p = e}\n      (↑(n + 2) : ℝ≥0∞)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9593815ba531b20c1097daca861fb3a3d2a57487",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives the precise expected-cover-time optimization answer: every admissible schedule has a finite mean strictly exceeding the vertex count minus one, and that bound is the greatest lower bound of the means. The fixed upstream theorem supplies the formal result.",
+      "credit": "Kiyan Idnani poses the optimization in arXiv:2610.15115v1, §6.2 fifth bullet, p. 20 (10 October 2026). Corollary 4.5 Step 2 states finite expectation. TrureTuring’s IdnaniCyclePatrolInfimum.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 gives the sharp infimum and nonattainment along with finiteness.",
+      "motivation": "Idnani asks for the optimal expected cover time among deterministic schedules on a cycle, under the positive uniform margin of §2.1. Completing coverage requires visiting every vertex from vertex zero, and the question is whether the infimum is attainable.",
+      "statement": "For each integer $n\\ge 3$, determine the infimum of the expected cover time over the admissible deterministic schedules on $C_n$ and decide whether any schedule attains it.\n\nShow that $n-1<\\mathbb{E}_p[T_{\\mathrm{cover}}]<\\infty$ for every admissible schedule $p$ and that\n$$\n\\inf_{p\\in\\mathcal{P}} \\mathbb{E}_p[T_{\\mathrm{cover}}]=n-1,\n$$\nwhere $\\mathcal{P}$ is the class of admissible schedules defined below.",
+      "title": "Idnani’s expected cover time infimum for cycle patrols"
+    },
+    "zh": {
+      "contribution": "登记命题精确给出期望覆盖时间优化的答案：每个可行调度的期望均有限且严格大于顶点数减一，所有可行调度期望值的下确界恰为顶点数减一。固定上游声明完整覆盖这两个结论。",
+      "credit": "问题由 Kiyan Idnani 在 arXiv:2610.15115v1（2026年10月10日）第20页第6.2节第5条提出，原文推论4.5证明的第2步已说明期望有限。固定提交1161e97e2525bf5f234321685d4420c8c52f30a4的 TrureTuring 声明 IdnaniCyclePatrolInfimum.result 给出锐下确界及不可取到的结论，并包括有限性。",
+      "motivation": "Idnani 在原文第6.2节询问环图上确定性巡逻调度的期望覆盖时间优化问题。第2.1节要求每个调度具有自身统一的正余量。由零号顶点出发访问全体顶点所需的期望步数，存在怎样的下确界以及能否取到，正是本题要刻画的内容。",
+      "statement": "对每个整数 $n\\ge 3$，求环图 $C_n$ 上所有可行确定性调度的期望覆盖时间的下确界，并判断是否存在调度达到该值。\n\n证明每个可行调度 $p$ 都满足 $n-1<\\mathbb{E}_p[T_{\\mathrm{cover}}]<\\infty$，并且\n$$\n\\inf_{p\\in\\mathcal{P}} \\mathbb{E}_p[T_{\\mathrm{cover}}]=n-1,\n$$\n其中 $\\mathcal{P}$ 是下文定义的可行调度集合。",
+      "title": "Idnani 的环图巡逻期望覆盖时间下确界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082837-CE31-idnani-2026-cycle-patrol-speed",
+  "review_scope": {
+    "boundary_cases": "Lean n=0 represents the triangle. The walk starts at time zero, a never-covering path has time top, and zero/one coordinates fail admissibility. A positive margin may equal one half for the unbiased schedule. The conclusion at the triangle is strict mean greater than two and infimum two.",
+    "correspondence": {
+      "conclusion": "All admissible schedules have finite expected cover time strictly greater than N−1. The set of their expectation values has greatest lower bound N−1, so no admissible schedule attains the infimum.",
+      "correspondence": "The recursion on Boolean steps gives the nearest-neighbor modular walk. The all-vertices coverage predicate and extended first time give the paper’s cover time, and the nonnegative integral is its expectation. The positive margin has the original quantifier order. The conjunction and IsGLB encode the complete answer to the selected objective.",
+      "definitions": "Paper §§2.1–2.2, pp. 3–4 specify the ring, start vertex, chronological deterministic step probabilities, uniform positive margin, and first full-coverage time. Corollary 4.5 on p. 14 gives the product law for individual step histories. The frozen Lean definitions implement each of these objects.",
+      "hypotheses": "The size is an integer N≥3 encoded by n+3, the walk starts at zero, and a deterministic time schedule is admissible exactly when it admits a positive real margin valid for all times. The measure is the product of independent Bernoulli step coordinates.",
+      "reviewer": "site-review-lI-N03gfy7tqImdRh1xkj-H0EdBCI0HJDWp9mgscrM0",
+      "scope": "This target concerns the first optimization objective in §6.2 fifth bullet. The last-vertex fairness objective, other future directions and questions in §5.2 are independently catalogued. The paper states finiteness and poses the optimization, and the fixed TrureTuring declaration supplies the full sharper solution.",
+      "source_statement": "arXiv:2610.15115v1, §6.2 fifth bullet, p. 20, text lines 1019–1022 asks for schedules minimizing expected cover time or maximizing fairness by minimizing the largest last-vertex mass. The frozen manuscript resolves the expected-cover-time objective as a sharp-infimum and nonattainment proposition."
+    },
+    "dependencies": "The target imports Mathlib and constructs its own definitions, with the independent product of Bernoulli measures and the nonnegative integral. The fixed TrureTuring declaration uses corresponding definitions and proves both conjuncts. Pinned server elaboration and repository CI remain required.",
+    "domains": "The cycle vertices are ZMod (n + 3). Paths are functions ℕ → Bool, schedules ℕ → unitInterval, and times and expectations are extended nonnegative reals. Every paper size N≥3 corresponds to exactly one natural parameter.",
+    "nonvacuity": "The constant one-half schedule satisfies the positive-margin predicate. The expected-value set is therefore nonempty for every size. The assertion of finite expectation and strict lower bound is substantive, and IsGLB additionally fixes the sharp value.",
+    "preparer": "site-publication-9593815ba531b20c1097daca861fb3a3d2a57487",
+    "reviewer": "site-review-lI-N03gfy7tqImdRh1xkj-H0EdBCI0HJDWp9mgscrM0",
+    "source_sha256": "2e77342b4e349be0c5625fc32e1dad0dadc131fcd382fd2b7f1d34e9e7fe8bbd",
+    "target_digest": "465afd4e8ee6c922115cf330bcba339a8fef11242380a09795dcef7827bf6fe2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kiyan Idnani"
+    ],
+    "locator": "arXiv:2610.15115v1, §6.2, fifth bullet, “Optimal patrol schedule design,” p. 20, expected-cover-time objective.",
+    "path": "README.md",
+    "prior_credit": "Kiyan Idnani posed the expected-cover-time optimization in §6.2. The cited TrureTuring theorem proves finiteness for every admissible schedule, the sharp infimum n − 1 and nonattainment for every cycle size n ≥ 3.",
+    "revision": "9593815ba531b20c1097daca861fb3a3d2a57487",
+    "sha256": "2e77342b4e349be0c5625fc32e1dad0dadc131fcd382fd2b7f1d34e9e7fe8bbd"
+  },
+  "source_digest": "2e77342b4e349be0c5625fc32e1dad0dadc131fcd382fd2b7f1d34e9e7fe8bbd",
+  "sources": {
+    "README.md": {
+      "sha256": "2e77342b4e349be0c5625fc32e1dad0dadc131fcd382fd2b7f1d34e9e7fe8bbd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory ProbabilityTheory Set\nopen scoped ENNReal unitInterval\n\nprivate def cyclePatrolPosition (n : ℕ) (steps : ℕ → Bool) : ℕ → ZMod (n + 3)\n  | 0 => 0\n  | t + 1 => if steps t then cyclePatrolPosition n steps t + 1 else cyclePatrolPosition n steps t - 1\n\nprivate def cyclePatrolCovers (n : ℕ) (steps : ℕ → Bool) (t : ℕ) : Prop :=\n  ∀ v, ∃ j ≤ t, cyclePatrolPosition n steps j = v\n\nprivate abbrev CyclePatrolPath := ℕ → Bool\nprivate abbrev CyclePatrolSchedule := ℕ → unitInterval\n\nprivate noncomputable def cyclePatrolLaw (p : CyclePatrolSchedule) : Measure CyclePatrolPath :=\n  Measure.infinitePi (fun t => bernoulliMeasure true false (p t))\n\nprivate noncomputable def cyclePatrolCoverTime (n : ℕ) (ω : CyclePatrolPath) : ℝ≥0∞ :=\n  letI := Classical.dec\n  ⨅ t : ℕ, if cyclePatrolCovers n ω t then (t : ℝ≥0∞) else ⊤\n\nprivate noncomputable def cyclePatrolExpected (n : ℕ) (p : CyclePatrolSchedule) : ℝ≥0∞ :=\n  ∫⁻ ω, cyclePatrolCoverTime n ω ∂cyclePatrolLaw p\n\nprivate def cyclePatrolAdmissible (p : CyclePatrolSchedule) : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∀ t, c ≤ (p t : ℝ) ∧ (p t : ℝ) ≤ 1 - c\n\n/-- The parameter n gives a cycle with n + 3 vertices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∀ p : CyclePatrolSchedule, cyclePatrolAdmissible p →\n      cyclePatrolExpected n p < ⊤ ∧ (↑(n + 2) : ℝ≥0∞) < cyclePatrolExpected n p) ∧\n    IsGLB {e : ℝ≥0∞ | ∃ p : CyclePatrolSchedule, cyclePatrolAdmissible p ∧ cyclePatrolExpected n p = e}\n      (↑(n + 2) : ℝ≥0∞)\n",
+    "state": "preparing",
+    "target_digest": "465afd4e8ee6c922115cf330bcba339a8fef11242380a09795dcef7827bf6fe2"
+  },
+  "target_id": "proposition"
+}
