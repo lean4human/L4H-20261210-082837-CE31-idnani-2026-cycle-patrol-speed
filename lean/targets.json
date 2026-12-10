@@ -24,6 +24,30 @@
           "value": "游走至少需要 $n-1$ 步才能访问环图的 $n$ 个顶点。本题考察在 Idnani 的可行性条件下，随机巡逻的期望覆盖时间可以多接近这一步数。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean n=0 represents the triangle. The walk starts at time zero, a never-covering path has time top, and zero/one coordinates fail admissibility. A positive margin may equal one half for the unbiased schedule. The conclusion at the triangle is strict mean greater than two and infimum two.",
+        "correspondence": {
+          "conclusion": "All admissible schedules have finite expected cover time strictly greater than N−1. The set of their expectation values has greatest lower bound N−1, so no admissible schedule attains the infimum.",
+          "correspondence": "The recursion on Boolean steps gives the nearest-neighbor modular walk. The all-vertices coverage predicate and extended first time give the paper’s cover time, and the nonnegative integral is its expectation. The positive margin has the original quantifier order. The conjunction and IsGLB encode the complete answer to the selected objective.",
+          "definitions": "Paper §§2.1–2.2, pp. 3–4 specify the ring, start vertex, chronological deterministic step probabilities, uniform positive margin, and first full-coverage time. Corollary 4.5 on p. 14 gives the product law for individual step histories. The frozen Lean definitions implement each of these objects.",
+          "hypotheses": "The size is an integer N≥3 encoded by n+3, the walk starts at zero, and a deterministic time schedule is admissible exactly when it admits a positive real margin valid for all times. The measure is the product of independent Bernoulli step coordinates.",
+          "reviewer": "site-review-lI-N03gfy7tqImdRh1xkj-H0EdBCI0HJDWp9mgscrM0",
+          "scope": "This target concerns the first optimization objective in §6.2 fifth bullet. The last-vertex fairness objective, other future directions and questions in §5.2 are independently catalogued. The paper states finiteness and poses the optimization, and the fixed TrureTuring declaration supplies the full sharper solution.",
+          "source_statement": "arXiv:2610.15115v1, §6.2 fifth bullet, p. 20, text lines 1019–1022 asks for schedules minimizing expected cover time or maximizing fairness by minimizing the largest last-vertex mass. The frozen manuscript resolves the expected-cover-time objective as a sharp-infimum and nonattainment proposition."
+        },
+        "dependencies": "The target imports Mathlib and constructs its own definitions, with the independent product of Bernoulli measures and the nonnegative integral. The fixed TrureTuring declaration uses corresponding definitions and proves both conjuncts. Pinned server elaboration and repository CI remain required.",
+        "domains": "The cycle vertices are ZMod (n + 3). Paths are functions ℕ → Bool, schedules ℕ → unitInterval, and times and expectations are extended nonnegative reals. Every paper size N≥3 corresponds to exactly one natural parameter.",
+        "evidence": {
+          "audit_sha256": "bb2cf5b533b4bdadf3ec92c4f625e8847c95ed8a3a6eeb53b1e8571deeef2536",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e9500534aed54147ca37ecb961eddc9e10c59eb488f1daed0531744d3f6ac5d"
+        },
+        "nonvacuity": "The constant one-half schedule satisfies the positive-margin predicate. The expected-value set is therefore nonempty for every size. The assertion of finite expectation and strict lower bound is substantive, and IsGLB additionally fixes the sharp value.",
+        "preparer": "site-publication-9593815ba531b20c1097daca861fb3a3d2a57487",
+        "reviewer": "site-review-lI-N03gfy7tqImdRh1xkj-H0EdBCI0HJDWp9mgscrM0",
+        "source_sha256": "2e77342b4e349be0c5625fc32e1dad0dadc131fcd382fd2b7f1d34e9e7fe8bbd",
+        "target_digest": "465afd4e8ee6c922115cf330bcba339a8fef11242380a09795dcef7827bf6fe2"
+      },
       "source": {
         "authors": [
           "Kiyan Idnani"
@@ -34,7 +58,7 @@
         "revision": "9593815ba531b20c1097daca861fb3a3d2a57487",
         "sha256": "2e77342b4e349be0c5625fc32e1dad0dadc131fcd382fd2b7f1d34e9e7fe8bbd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "465afd4e8ee6c922115cf330bcba339a8fef11242380a09795dcef7827bf6fe2"
     }
   }
