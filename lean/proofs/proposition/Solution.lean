@@ -5,15 +5,16 @@ import D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum
 open scoped ENNReal unitInterval
 open D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum
 
-open private cyclePatrolAdmissible from wishpool_target_prop
-open private cyclePatrolExpected from wishpool_target_prop
-open private cyclePatrolLaw from cyclePatrolExpected
-open private cyclePatrolCoverTime from cyclePatrolExpected
-open private cyclePatrolCovers from cyclePatrolCoverTime
-open private cyclePatrolPosition from cyclePatrolCovers
+open private cyclePatrolAdmissible from Target
+open private cyclePatrolExpected from Target
+open private cyclePatrolLaw from Target
+open private cyclePatrolCoverTime from Target
+open private cyclePatrolCovers from Target
+open private cyclePatrolPosition from Target
 open private D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.Covers from
-  D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.coverTime
-open private D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.position from Covers
+  D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum
+open private D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.position from
+  D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum
 
 theorem wishpool_solution : wishpool_target_prop := by
   have hPosition (n : ℕ) (ω : ℕ → Bool) (t : ℕ) :
