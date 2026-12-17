@@ -18,20 +18,25 @@ open private D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.position f
 
 theorem wishpool_solution : wishpool_target_prop := by
   have hPosition (n : ℕ) (ω : ℕ → Bool) (t : ℕ) :
-      cyclePatrolPosition n ω t = position n ω t := by
+      cyclePatrolPosition n ω t =
+        D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.position n ω t := by
     induction t with
     | zero => rfl
-    | succ t ih => simp only [cyclePatrolPosition, position, ih]
+    | succ t ih =>
+      simp only [cyclePatrolPosition,
+        D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.position, ih]
   have hCovers (n : ℕ) (ω : ℕ → Bool) (t : ℕ) :
-      cyclePatrolCovers n ω t ↔ Covers n ω t := by
-    simp only [cyclePatrolCovers, Covers, hPosition]
+      cyclePatrolCovers n ω t ↔
+        D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.Covers n ω t := by
+    simp only [cyclePatrolCovers,
+      D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.Covers, hPosition]
   have hCoverTime (n : ℕ) (ω : ℕ → Bool) :
       cyclePatrolCoverTime n ω = coverTime n ω := by
     classical
     unfold cyclePatrolCoverTime coverTime
     apply congrArg (fun f : ℕ → ℝ≥0∞ => ⨅ t : ℕ, f t)
     funext t
-    by_cases ht : Covers n ω t
+    by_cases ht : D5.S3.Combinatorics.Graph.Walks.IdnaniCyclePatrolInfimum.Covers n ω t
     · have ht' := (hCovers n ω t).mpr ht
       simp only [if_pos ht', if_pos ht]
     · have ht' : ¬ cyclePatrolCovers n ω t := fun h => ht ((hCovers n ω t).mp h)
